@@ -1,12 +1,12 @@
-import books from '@/app/data/books';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { books } from '@/data/books';
 import { Link, useLocalSearchParams } from 'expo-router';
 import { Image, Pressable, StyleSheet } from 'react-native';
 
 export default function BookPreviewScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const book = books.find((b) => b.id === id);
+  const book = books?.find((b) => b.id === id);
 
   if (!book) {
     return (

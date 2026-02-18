@@ -2,7 +2,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Link } from 'expo-router';
 import { Image, Pressable, StyleSheet } from 'react-native';
-
+import { Book, books } from '../../data/books';
 
 export default function LibraryScreen() {
   return (
@@ -11,7 +11,7 @@ export default function LibraryScreen() {
         📚 Library
       </ThemedText>
 
-      {books.map((book) => (
+      {books.map((book: Book) => (   // 👈 TYPE ADDED
         <Link
           key={book.id}
           href={{

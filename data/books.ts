@@ -12,7 +12,7 @@ export const books: Book[] = [
     title: 'My First Time On Earth',
     description:
       'A powerful story of self-discovery, pain, healing, and becoming.',
-    cover: require('../../assets/images/Book_Cover.jpg'),
+    cover: require('../assets/images/Book_Cover.jpg'),
     pages: [
       'Chapter 1: The Beginning...',
       'Chapter 2: The Awakening...',
