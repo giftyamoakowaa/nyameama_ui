@@ -2,7 +2,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { books } from '@/data/books';
 import { Link, useLocalSearchParams } from 'expo-router';
-import { Image, Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 export default function BookPreviewScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -18,8 +18,6 @@ export default function BookPreviewScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <Image source={book.cover} style={styles.cover} />
-
       <ThemedText type="title">{book.title}</ThemedText>
 
       <ThemedText style={styles.description}>
@@ -31,10 +29,6 @@ export default function BookPreviewScreen() {
           <ThemedText style={styles.buttonText}>📖 Read</ThemedText>
         </Pressable>
       </Link>
-
-      <Pressable style={[styles.button, styles.listen]}>
-        <ThemedText style={styles.buttonText}>🎧 Listen</ThemedText>
-      </Pressable>
     </ThemedView>
   );
 }
@@ -42,13 +36,6 @@ export default function BookPreviewScreen() {
 const styles = StyleSheet.create({
   container: {
     padding: 20,
-  },
-  cover: {
-    width: 200,
-    height: 280,
-    borderRadius: 12,
-    alignSelf: 'center',
-    marginBottom: 20,
   },
   description: {
     marginVertical: 16,

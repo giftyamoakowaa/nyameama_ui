@@ -8,7 +8,6 @@ export default function RootLayout() {
       }}
     >
       <Stack.Screen name="index" options={{ title: 'Library' }} />
-      <Stack.Screen name="story/preview" options={{ title: 'Book Preview' }} />
     </Stack>
   );
 }

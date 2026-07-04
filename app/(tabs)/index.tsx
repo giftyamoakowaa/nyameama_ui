@@ -11,40 +11,40 @@ export default function LibraryScreen() {
         📚 Library
       </ThemedText>
 
-      {books.map((book: Book) => (   // 👈 TYPE ADDED
-        <Link
-          key={book.id}
-          href={{
-            pathname: '/story/preview',
-            params: { id: book.id },
-          }}
-          asChild
-        >
-          <Pressable style={styles.card}>
-            <Image source={book.cover} style={styles.cover} />
-            <ThemedText type="subtitle">{book.title}</ThemedText>
-          </Pressable>
-        </Link>
-      ))}
+      <ThemedView style={styles.grid}>
+        {books.map((book: Book) => (
+          <Link key={book.id} href={`/story/${book.id}`} asChild>
+            <Pressable style={styles.card}>
+              <Image source={book.cover} style={styles.cover} />
+            </Pressable>
+          </Link>
+        ))}
+      </ThemedView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
     padding: 20,
   },
   header: {
     marginBottom: 20,
   },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+  },
   card: {
-    marginBottom: 24,
+    width: '48%',
+    marginBottom: 20,
     alignItems: 'center',
   },
   cover: {
-    width: 180,
-    height: 260,
-    borderRadius: 12,
-    marginBottom: 12,
+    width: '100%',
+    aspectRatio: 0.7,
+    borderRadius: 16,
   },
 });
